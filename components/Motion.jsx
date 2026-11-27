@@ -6,11 +6,8 @@ import { useEffect } from 'react';
 export default function Motion() {
   useEffect(() => {
     let off = false;
-    const start = () => import('@/lib/motion').then((m) => !off && m.init());
-    // Wait behind the password gate so the intro plays once the site is unlocked.
-    if (document.documentElement.classList.contains('unlocked')) start();
-    else window.addEventListener('vp:unlock', start, { once: true });
-    return () => { off = true; window.removeEventListener('vp:unlock', start); };
+    import('@/lib/motion').then((m) => !off && m.init());
+    return () => { off = true; };
   }, []);
   return null;
 }
