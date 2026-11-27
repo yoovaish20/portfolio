@@ -1,6 +1,9 @@
 import { Manrope, Unbounded, Noto_Serif_JP } from 'next/font/google';
 import './globals.css';
 import './certificates.css';
+import './gate.css';
+import Gate from '@/components/Gate';
+import { GATE_PASSWORD, GATE_KEY } from '@/lib/gate';
 
 const manrope = Manrope({ subsets: ['latin'], weight: ['400', '500'], variable: '--f-body', display: 'swap' });
 const unbounded = Unbounded({ subsets: ['latin'], weight: ['400'], variable: '--f-display', display: 'swap' });
@@ -13,7 +16,7 @@ export const metadata = {
 };
 export const viewport = { themeColor: '#e4e4e2', width: 'device-width', initialScale: 1 };
 
-const introScript = `(function(){var e=document.documentElement,s=false;try{s=sessionStorage.getItem('vpIntroSeen')==='1'}catch(_){}var q=location.search.indexOf('intro')>-1;if((q||!s)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)e.classList.add('intro-on');e.classList.add('js')})();`;
+const introScript = `(function(){var e=document.documentElement,s=false;try{s=sessionStorage.getItem('vpIntroSeen')==='1'}catch(_){}var q=location.search.indexOf('intro')>-1;if((q||!s)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)e.classList.add('intro-on');e.classList.add('js');try{if(localStorage.getItem('${GATE_KEY}')==='${GATE_PASSWORD}')e.classList.add('unlocked')}catch(_){}})();`;
 
 export default function RootLayout({ children }) {
   return (
@@ -21,7 +24,10 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <Gate />
+        {children}
+      </body>
     </html>
   );
 }
