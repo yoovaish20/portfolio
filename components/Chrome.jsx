@@ -1,10 +1,11 @@
-import { GH, InkButton, Logo, Ext } from './ui';
+import { GH, LI, MAIL, EMAIL, InkButton, Logo, Ext } from './ui';
 import { projects } from '@/lib/motion/projects';
 
 const NAV = [
   ['#top', 'Home'],
   ['#work', 'Projects'],
   ['#skills', 'Skills'],
+  ['#certificates', 'Certificates'],
   ['#about', 'About'],
 ];
 
@@ -51,9 +52,17 @@ export function Header() {
             <InkButton href="#contact" variant="btn--paper">
               Contact
             </InkButton>
-            <Ext className="menu__mail link" href={GH}>
-              github.com/yoovaish20
-            </Ext>
+            <span className="menu__social">
+              <a className="menu__mail link" href={MAIL}>
+                Email
+              </a>
+              <Ext className="menu__mail link" href={GH}>
+                GitHub
+              </Ext>
+              <Ext className="menu__mail link" href={LI}>
+                LinkedIn
+              </Ext>
+            </span>
           </div>
         </div>
       </div>
@@ -70,9 +79,17 @@ export function Footer() {
             <Logo />
           </span>
           <p className="site-footer__line">Vaishnavi Pal · CS @ Newton School of Technology</p>
-          <Ext className="site-footer__mail link" href={GH}>
-            github.com/yoovaish20
-          </Ext>
+          <a className="site-footer__mail link" href={MAIL}>
+            {EMAIL}
+          </a>
+          <span className="site-footer__social">
+            <Ext className="link" href={GH}>
+              GitHub
+            </Ext>
+            <Ext className="link" href={LI}>
+              LinkedIn
+            </Ext>
+          </span>
         </div>
         <nav className="site-footer__nav" aria-label="Footer navigation">
           <div className="site-footer__col">

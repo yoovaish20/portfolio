@@ -2,6 +2,7 @@ import { Header, Footer } from '@/components/Chrome';
 import Hero from '@/components/Hero';
 import { Works, Skills, About, Contact } from '@/components/Sections';
 import Motion from '@/components/Motion';
+import Certificates from '@/components/Certificates';
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
         <Hero />
         <Works />
         <Skills />
+        <Certificates />
         <About />
         <Contact />
       </main>

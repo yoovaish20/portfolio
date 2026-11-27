@@ -1,4 +1,4 @@
-import { GH, InkButton, Arrow, Ext } from './ui';
+import { GH, LI, MAIL, EMAIL, InkButton, Arrow, Ext } from './ui';
 import { projects } from '@/lib/motion/projects';
 
 export function Works() {
@@ -218,9 +218,20 @@ export function Contact() {
           Let&apos;s build something together
         </h2>
         <p className="contact__body">A hackathon team, a project idea, or just a question about something I made. I&apos;m always happy to talk.</p>
-        <InkButton href={GH} variant="btn--paper" className="contact__btn" icon>
-          Say hi on GitHub
-        </InkButton>
+        <a className="contact__mail link" href={MAIL}>
+          {EMAIL}
+        </a>
+        <div className="contact__actions">
+          <InkButton href={MAIL} variant="btn--paper" className="contact__btn" icon>
+            Email me
+          </InkButton>
+          <Ext className="contact__link link" href={LI}>
+            LinkedIn
+          </Ext>
+          <Ext className="contact__link link" href={GH}>
+            GitHub
+          </Ext>
+        </div>
       </div>
     </section>
   );

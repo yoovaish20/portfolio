@@ -263,9 +263,10 @@ html.intro-on:not(.intro-js) :is(.hero__inner > *, .hero__tags, .scene-img, .her
 
 .passage { position: relative; height: 200svh; }
 .passage__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.passage__trunk { position: absolute; left: 50%; top: 56%; width: max(112vw, 200svh); aspect-ratio: 3168 / 1344; transform: translate(-50%, -50%); --grow: 100;
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--grow) * 1%), transparent calc(var(--grow) * 1% + 16%)); mask-image: linear-gradient(90deg, #000 calc(var(--grow) * 1%), transparent calc(var(--grow) * 1% + 16%)); }
+.passage__trunk { position: absolute; left: 50%; top: 56%; width: max(112vw, 200svh); aspect-ratio: 3168 / 1344; transform: translate(-50%, -50%); --grow: 100; will-change: transform;
+  clip-path: inset(-5% calc(100% - var(--grow) * 1%) -5% 0); }
 .passage--l .passage__trunk { transform: translate(-50%, -50%) scaleX(-1); }
+.passage__stage { contain: paint; }
 .passage__trunk-img { width: 100%; height: 100%; }
 .passage__blooms { position: absolute; inset: 0; }
 .bloom { position: absolute; width: 3.4%; height: auto; transform: translate(-50%, -50%); }
@@ -384,7 +385,11 @@ html.intro-on:not(.intro-js) :is(.hero__inner > *, .hero__tags, .scene-img, .her
 .contact__text { position: absolute; z-index: 4; left: var(--gutter); top: clamp(9rem, 14vw, 14rem); max-width: 34rem; }
 .contact__title { font-size: var(--fs-h2); line-height: 1.04; max-width: 10em; }
 .contact__body { margin-top: 1.5rem; color: var(--grey-300); font-size: var(--fs-lead); line-height: 1.55; max-width: 26rem; }
-.contact__btn { margin-top: 2rem; }
+.contact__actions { display: flex; align-items: center; gap: 1.75rem; margin-top: 2rem; font-size: var(--fs-sm); font-weight: 500; }
+.menu__social { display: inline-flex; gap: 1.25rem; }
+.contact__mail { display: inline-block; margin-top: 1.5rem; font-size: var(--fs-lead); color: var(--paper-sky); }
+.contact__actions .link { color: var(--grey-200); }
+.site-footer__social { display: flex; gap: 1.25rem; font-size: var(--fs-sm); color: var(--grey-300); }
 @media (max-width: 760px) {
   .contact { display: flex; flex-direction: column-reverse; }
   .contact__text { position: relative; top: auto; left: auto; padding: 9rem var(--gutter) 0; }

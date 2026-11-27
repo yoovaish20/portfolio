@@ -1,4 +1,7 @@
 export const GH = 'https://github.com/yoovaish20';
+export const LI = 'https://www.linkedin.com/in/vaishnavipal20/';
+export const EMAIL = 'palvaishnavi371@gmail.com';
+export const MAIL = `mailto:${EMAIL}`;
 
 export function Arrow() {
   return (

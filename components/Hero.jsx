@@ -1,4 +1,4 @@
-import { GH, InkButton, Ext } from './ui';
+import { GH, LI, InkButton, Ext } from './ui';
 
 const TAGS = [
   ['HTML & CSS', 14.7, 54, 4.05],
@@ -77,6 +77,9 @@ export default function Hero() {
           </InkButton>
           <Ext className="hero__gh link" href={GH}>
             GitHub
+          </Ext>
+          <Ext className="hero__gh link" href={LI}>
+            LinkedIn
           </Ext>
         </div>
       </div>
