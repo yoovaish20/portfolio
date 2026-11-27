@@ -1,0 +1,22 @@
+import { Header, Footer } from '@/components/Chrome';
+import Hero from '@/components/Hero';
+import { Works, Skills, About, Contact } from '@/components/Sections';
+import Motion from '@/components/Motion';
+
+export default function Home() {
+  return (
+    <>
+      <Header />
+      <main id="top">
+        <Hero />
+        <Works />
+        <Skills />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+      <div className="page-leaves" aria-hidden="true" />
+      <Motion />
+    </>
+  );
+}
