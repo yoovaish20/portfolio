@@ -165,6 +165,11 @@ export function About() {
           <div className="profile__tree">
             <canvas className="profile__tree-gl" />
           </div>
+          <div className="profile__person">
+            <span className="profile__shadow" />
+            <img className="profile__person-img" src="/vaishnavi.webp" alt="" width="651" height="805" decoding="async" />
+            <canvas className="profile__person-gl" />
+          </div>
           <div className="profile__petals" />
         </div>
         <div className="profile__text">

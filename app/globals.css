@@ -356,6 +356,14 @@ html.intro-on:not(.intro-js) :is(.hero__inner > *, .hero__tags, .scene-img, .her
 .profile__tree-gl { width: 100%; height: 100%; display: block; }
 .profile__tree img { width: 100%; height: 100%; }
 .profile__petals { position: absolute; inset: 0; overflow: hidden; }
+/* photo of Vaishnavi under the tree: fades into the wash where the photo is cropped */
+.profile__person { position: absolute; left: 8%; bottom: 9%; height: 70%; aspect-ratio: 651 / 805; transform-origin: 50% 100%; z-index: 1;
+  -webkit-mask-image: linear-gradient(0deg, transparent 0%, rgb(0 0 0 / 0.35) 14%, #000 40%); mask-image: linear-gradient(0deg, transparent 0%, rgb(0 0 0 / 0.35) 14%, #000 40%); }
+.profile__person-img, .profile__person-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.profile__person-img { transition: opacity 1.6s var(--ease-reveal), filter 2s var(--ease-reveal); }
+.profile__person.has-gl .profile__person-img { visibility: hidden; }
+.profile__person.is-waiting .profile__person-img { opacity: 0; filter: grayscale(1) blur(6px); }
+.profile__shadow { position: absolute; left: 4%; right: 10%; bottom: 2%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgb(210 132 156 / 0.35), transparent); filter: blur(10px); }
 .profile__text { position: relative; z-index: 2; max-width: 34rem; }
 .profile__eyebrow { margin-bottom: 1.25rem; }
 .profile__title { font-size: var(--fs-h2); line-height: 1.04; }
@@ -372,6 +380,7 @@ html.intro-on:not(.intro-js) :is(.hero__inner > *, .hero__tags, .scene-img, .her
   .profile__panel { flex-direction: column; align-items: stretch; padding-top: 0; }
   .profile__art { position: relative; width: auto; height: clamp(24rem, 100vw, 36rem); margin: 0 calc(-1 * max(clamp(2rem, 8vw, 8rem), 0px)); }
   .profile__tree { right: 50%; transform: translateX(50%); }
+  .profile__person { left: 4%; bottom: 4%; height: 78%; }
 }
 
 /* ================================================================ contact */
