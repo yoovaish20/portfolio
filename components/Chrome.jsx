@@ -5,6 +5,7 @@ const NAV = [
   ['#top', 'Home'],
   ['#work', 'Projects'],
   ['#skills', 'Skills'],
+  ['#open-source', 'Open source'],
   ['#certificates', 'Certificates'],
   ['#about', 'About'],
 ];
